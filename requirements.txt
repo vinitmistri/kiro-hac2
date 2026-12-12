@@ -1,0 +1,10 @@
+# Personal Automation Agent — Python dependencies
+
+# Async HTTP (MCP calls + OpenAI)
+httpx>=0.27
+
+# CLI sugar (optional but recommended)
+rich>=13.7
+
+# Standard library covers everything else:
+#   sqlite3, json, asyncio, pathlib, uuid, datetime, re, logging

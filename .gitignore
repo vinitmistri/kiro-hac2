@@ -1,0 +1,9 @@
+.env
+data/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+logs/task_scheduler.log
+logs/launchd_stdout.log
+logs/launchd_stderr.log

@@ -1,0 +1,1 @@
+Run my Morning Briefing: Check my calendar, unread emails, and tasks.md. Output a 60-second summary with: (1) Today's hard schedule, (2) Top 3 must-win tasks fit into my peak focus hours, (3) Drafted replies waiting for my approval, and (4) Any scheduling conflicts that violate .kiro/steering/personal-os.md.

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Nightly Review Analyzer",
+      "trigger": "PostFileSave",
+      "matcher": "logs/daily-review\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "The file `logs/daily-review.md` was just overwritten by the automated evening collector. It contains real data: completed tasks, slipped tasks with rollover counts, file-activity time buckets, calendar events, schedule overruns, and inferred blockers. All of this was derived automatically — the user filled in nothing manually.\n\nYour job is to analyze this data and produce a silent, zero-question nightly synthesis. Follow every rule in `.kiro/steering/personal-os.md`.\n\n**What to do — in this exact order:**\n\n1. **Infer blockers** from the data already in the file:\n   - Slipped tasks with rollover ≥ 2 → flag as \"needs breakdown or delegation\"\n   - Slipped tasks with a `#deep-work` tag → flag as \"deep-work block was insufficient or interrupted\"\n   - Calendar overruns → flag as \"time boundary not held\"\n   - Tasks that slipped AND have a `#email` or `#meeting` tag → flag as \"reactive work crowded out planned work\"\n   - Do NOT ask the user to fill in any table or describe their day.\n\n2. **Append a new entry to `memory/patterns.md`** using this format:\n   ```\n   [YYYY-MM-DD] — <Category> — <Observation derived from the data> — <Recommended fix>\n   ```\n   Only append entries for genuinely new patterns not already listed in `memory/patterns.md`. Skip duplicates silently.\n\n3. **Prepare tomorrow's briefing context** by writing a `## 🔭 Tomorrow's Pre-load` section at the bottom of `logs/daily-review.md`. Include:\n   - Carry-forward tasks (slipped today, with rollover count)\n   - Any scheduling constraints from `personal-os.md` that were violated today (so they are enforced tomorrow)\n   - One concrete scheduling suggestion based on the patterns above (e.g., \"Block 10:00–12:00 for the SEO audit deck — it has rolled over 3×\")\n   - Do NOT ask the user anything. Derive everything from the file data and steering rules.\n\n4. **Silently stop.** Do not send a chat message, do not ask for confirmation, do not summarize what you did. The user will read `logs/daily-review.md` and `memory/patterns.md` directly."
+      }
+    }
+  ]
+}

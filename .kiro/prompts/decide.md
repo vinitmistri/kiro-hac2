@@ -1,0 +1,1 @@
+Help me decide on: $ARGUMENTS. Evaluate the options strictly against my Personal Operating Manual in .kiro/steering/personal-os.md (time cost, energy drain, budget rules, and priorities). Eliminate weak options and present only the single best recommendation with a 2-sentence rationale.
